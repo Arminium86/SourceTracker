@@ -72,7 +72,6 @@ for input_model in input_set.get_all("Input Models"):
     # Replace values in SourceFullName
     result["SourceFullName"] = (
         result["SourceFullName"]
-        .str.replace("OpenPit", "Reserves", regex=False)
         .str.replace("/", "_", regex=False)
     )
     
