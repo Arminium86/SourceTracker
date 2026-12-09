@@ -14,6 +14,7 @@ REQUIRED_COLS = {
     "Destination.Top",
     "Period.Name",
     "SourceParcel",
+    "SourceType",
     "FinalDestinationFullName",
     "FinalDestination.Top",
     "OriginalSource.OpenPit",
@@ -84,10 +85,13 @@ for input_model in input_set.get_all("Input Models"):
         continue
 
     # Filter to crushers
-    df_work = df[df["FinalDestination.Top"].astype(str).str.strip() == "Crushers"].copy()
-    handle.log_info(f"Row count after Crushers filter: {len(df_work)}")
+    df_work = df[
+        (df["FinalDestination.Top"].astype(str).str.strip() == "Crushers")
+        & (df["SourceType"].astype(str).str.strip() == "True")
+    ].copy()
+    handle.log_info(f"Row count after Crushers + SourceType == 'True' filter: {len(df_work)}")
     if df_work.empty:
-        handle.log_info("SKIP: no rows where FinalDestination.Top == 'Crushers'")
+        handle.log_info("SKIP: no rows where FinalDestination.Top == 'Crushers' and SourceType == 'True'")
         continue
 
     # Identify tracker cols
